@@ -12,11 +12,15 @@ Gitlab represents a typical multi-tier app and each component will have their ow
 
 ## Accelerate flow and diagram
 
-1. User interacts with Gitlab via the web interface or by pushing code to a git repo. This container runs the main Ruby on Rails application behind NGINX and gitlab-workhorse which is a reverse proxy for large HTTP requests like file downloads and git push/pull.
+1. User interacts with Gitlab via the web interface or by pushing code to a git repo. 
 
-2. Gitlab keeps track of projects, merge requests, groups, etc. in PostgreSQL.
+2. Gitlab container runs the main Ruby on Rails application behind NGINX and gitlab-workhorse which is a reverse proxy for large HTTP requests like file downloads and git push/pull. When serving repositories over HTTP/HTTPS GitLab utilizes the GitLab API to resolve authorization and access as well as serving git objects.
 
-3. Redis acts as a job queue for background tasks.
+3. After authentication and authorization, Gitlab Rails application puts the incoming jobs, job information, meta data on Redis job queue which acts as non-persistent database 
+
+3. Repositories are created in local file system at /home/git/repositories
+
+4. User created users,roles, merge requests, groups, etc. are stored in PostgreSQL.
 
 ## Accelerate components
 * IBM Container Service
@@ -29,15 +33,8 @@ Gitlab represents a typical multi-tier app and each component will have their ow
 * MySQL from Compose
 
 ## Accelerate links
-* [What makes serverless architectures so attractive?](https://developer.ibm.com/opentech/2016/09/06/what-makes-serverless-attractive/) - Serverless architectures are one of the hottest trends in cloud computing this year, and for good reason. There are several technical capabilities and business factors coming together to make this approach very compelling from both an application development and deployment cost perspective.
+* [Auto-scaling for IBM Containers](https://www.ibm.com/blogs/bluemix/2016/06/auto-scaling-ibm-containers-2/) - Auto-scaling empowers businesses to assure clients with a fluid experience and cost optimization.
 
-* [Build a cloud native app with Apache OpenWhisk](https://developer.ibm.com/tv/build-a-cloud-native-app-with-apache-openwhisk/) - At this live coding event, Daniel Krook provides an overview of serverless architectures, introduces the OpenWhisk programming model, and then deploys an OpenWhisk application on IBM Bluemix, while you watch, step-by-step.
+* [Tutorials and other resources for learning about IBM Bluemix Container Service](https://console.ng.bluemix.net/docs/containers/container_tutorials.html) - As a supplement to the IBM® Bluemix® Container Service documentation, try out these tutorials and other resources.
 
 ## Accelerate blog post
-Autoscale your REST APIs with OpenWhisk
-
-Imagine that your team is a mobile video game studio of three people. You just released an addictive new puzzle game that users can play with friends. People love it. Then Apple features it on the App Store. The social connections overload your backend services. Score data overwhelms your database. The one-star reviews pour in.
-
-But it doesn't have to be this way. If you had implemented your backend logic as individual microservices deployed to a serverless platform like OpenWhisk, the system could have autoscaled to match demand exactly. And you would have paid only for the resources consumed in direct proportion to the number of users that paid for your game.
-
-This is the promise of an event-driven, serverless architecture for new cloud-native applications such as those that support the microservices needed for mobile gaming backends. Check out the new OpenWhisk demo on building Serverless HTTP REST APIs and start dreaming about building your next hit game, not worrying about its backend infrastructure.
