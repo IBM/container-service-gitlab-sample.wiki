@@ -8,7 +8,7 @@ Containers are a major trend in deploying applications in both public and privat
 ## Accelerate overview
 This project shows the power of containers, and how can we move existing applications to cloud. It provides a roadmap for developers who’ve been asked to migrate to Cloud and leverage Cloud-native packaging using containers. We will show how a common multi-component application can be deployed on the Bluemix container service. Each component runs in a separate container or group of containers.
 
-Gitlab represents a typical multi-tier app and each component will have their own container(s). The microservice containers will be for the web tier, the state/job database with Redis and PostgreSQL as the database – clustering with Bluemix container groups. 
+Gitlab represents a typical multi-tier app and each component will have their own container(s). The microservice containers will be for the web tier, the state/job database with Redis and PostgreSQL as the database.
 
 ## Accelerate flow and diagram
 
