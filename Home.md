@@ -27,8 +27,7 @@ Gitlab represents a typical multi-tier app and each component will have their ow
 * PostgreSQL
 
 ## Accelerate technology
-* OpenWhisk
-* MySQL from Compose
+* Bluemix Container Service
 
 ## Accelerate links
 * [Auto-scaling for IBM Containers](https://www.ibm.com/blogs/bluemix/2016/06/auto-scaling-ibm-containers-2/) - Auto-scaling empowers businesses to assure clients with a fluid experience and cost optimization.
