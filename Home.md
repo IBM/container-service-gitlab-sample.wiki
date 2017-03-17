@@ -20,6 +20,8 @@ Gitlab represents a typical multi-tier app and each component will have their ow
 
 4. User created users,roles, merge requests, groups, etc. are stored in PostgreSQL.
 
+5. User accesses repository going through git shell.
+
 ## Accelerate components
 * IBM Container Service
 * Gitlab
