@@ -22,6 +22,7 @@ Gitlab represents a typical multi-tier app and each component will have their ow
 
 ## Accelerate components
 * IBM Container Service
+* Gitlab
 * Redis
 * NGINX
 * PostgreSQL
