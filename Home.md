@@ -12,6 +12,8 @@ Gitlab represents a typical multi-tier app and each component will have their ow
 
 ## Accelerate flow and diagram
 
+![](https://github.com/IBM/container-service-gitlab-sample/blob/master/images/gitlab_container.png)
+
 1. User interacts with Gitlab via the web interface or by pushing code to a git repo. Gitlab container runs the main Ruby on Rails application behind NGINX and gitlab-workhorse which is a reverse proxy for large HTTP requests like file downloads and git push/pull. When serving repositories over HTTP/HTTPS GitLab utilizes the GitLab API to resolve authorization and access as well as serving git objects.
 
 2. After authentication and authorization, Gitlab Rails application puts the incoming jobs, job information, meta data on Redis job queue which acts as non-persistent database 
