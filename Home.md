@@ -16,7 +16,7 @@ Gitlab represents a typical multi-tier app and each component will have their ow
 
 2. After authentication and authorization, Gitlab Rails application puts the incoming jobs, job information, meta data on Redis job queue which acts as non-persistent database 
 
-3. Repositories are created in local file system at /home/git/repositories
+3. Repositories are created in local file system 
 
 4. User created users,roles, merge requests, groups, etc. are stored in PostgreSQL.
 
